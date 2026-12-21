@@ -1,0 +1,19 @@
+---
+/** Article cover, only when the post has one. */
+import { withBase } from '../../lib/utils/base';
+
+interface Props {
+  src?: string;
+  alt: string;
+}
+
+const { src, alt } = Astro.props;
+---
+
+{
+  src && (
+    <figure class="mx-auto mb-0 mt-8 max-w-wide overflow-hidden rounded-lg bg-bg-subtle">
+      <img src={withBase(src)} alt={alt} width="1920" height="1080" loading="eager" fetchpriority="high" class="aspect-video w-full object-cover" />
+    </figure>
+  )
+}

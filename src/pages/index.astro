@@ -1,16 +1,34 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import NavRail from '../components/rail/NavRail.astro';
+import HomeRightRail from '../components/rail/HomeRightRail.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import FeedHeader from '../components/home/FeedHeader.astro';
+import LeadPost from '../components/home/LeadPost.astro';
+import PostGrid from '../components/post-list/PostGrid.astro';
+import FeedPager from '../components/post-list/FeedPager.astro';
+import { getSeriesOf, getSortedPosts } from '../lib/posts';
+import { BANNER_CONFIG } from '../config/banner';
+import { SITE_TITLE } from '../config/site';
+import { PAGE_SIZE } from '../config/pagination';
+import { UI } from '../config/ui';
+import { withBase } from '../lib/utils/base';
+
+const posts = await getSortedPosts();
+const [lead, ...rest] = posts;
+const series = lead ? await getSeriesOf(lead) : undefined;
+const hasBanner = Boolean(BANNER_CONFIG.light.src || BANNER_CONFIG.dark.src);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout variant="home" current="home" preloadImage={hasBanner ? BANNER_CONFIG : undefined}>
+  <NavRail slot="left" mobileAuthor mobileCategories />
+  <h1 class="sr-only">{SITE_TITLE}</h1>
+  <HomeHero light={BANNER_CONFIG.light} dark={BANNER_CONFIG.dark} />
+  <div class="px-4 lg:px-10 wide:px-12">
+    <FeedHeader title={UI.home.latest} moreHref={withBase('/archive/')} moreLabel={UI.home.allPosts} />
+    {lead && <LeadPost post={lead} series={series} />}
+    <PostGrid posts={rest.slice(0, PAGE_SIZE - 1)} />
+    {posts.length > PAGE_SIZE && <FeedPager nextHref={withBase('/2/')} moreLabel={UI.home.morePosts} />}
+  </div>
+  <HomeRightRail slot="right" />
+</Layout>

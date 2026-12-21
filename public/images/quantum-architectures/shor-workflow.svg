@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
+  <title id="title">Shor's algorithm: quantum order finding and classical post-processing</title>
+  <desc id="desc">A flow diagram showing the input integer and coprime base, controlled modular multiplication for quantum phase estimation, inverse quantum Fourier transform and measurement, classical continued fractions to recover the order, then greatest common divisors to obtain candidate factors.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#edf4fb"/></linearGradient>
+    <linearGradient id="q" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+  </defs>
+  <rect width="1600" height="560" rx="30" fill="url(#bg)"/>
+  <text x="70" y="78" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="3" fill="#2563eb">FROM FACTORING TO ORDER FINDING</text>
+  <text x="70" y="132" font-family="Inter,Arial,sans-serif" font-size="42" font-weight="750" fill="#111827">The high-level workflow of Shor's algorithm</text>
+
+  <g font-family="Inter,Arial,sans-serif">
+    <rect x="55" y="220" width="250" height="190" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="180" y="265" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">CLASSICAL INPUT</text>
+    <text x="180" y="316" text-anchor="middle" font-size="26" font-weight="700" fill="#1d4ed8">N, a</text>
+    <text x="180" y="355" text-anchor="middle" font-size="17" fill="#475569">Choose a with gcd(a, N) = 1</text>
+
+    <rect x="360" y="220" width="330" height="190" rx="20" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="525" y="265" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">QUANTUM SUBROUTINE</text>
+    <text x="525" y="315" text-anchor="middle" font-size="23" font-weight="700" fill="#1d4ed8">Controlled modular</text>
+    <text x="525" y="345" text-anchor="middle" font-size="23" font-weight="700" fill="#1d4ed8">multiplication</text>
+    <text x="525" y="382" text-anchor="middle" font-size="17" fill="#475569">Uₐ and its controlled powers</text>
+
+    <rect x="745" y="220" width="250" height="190" rx="20" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+    <text x="870" y="265" text-anchor="middle" font-size="21" font-weight="700" fill="#5b21b6">PHASE ESTIMATION</text>
+    <text x="870" y="315" text-anchor="middle" font-size="22" font-weight="700" fill="#6d28d9">Inverse QFT</text>
+    <text x="870" y="355" text-anchor="middle" font-size="17" fill="#475569">Measure the control register</text>
+
+    <rect x="1050" y="220" width="235" height="190" rx="20" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>
+    <text x="1167" y="265" text-anchor="middle" font-size="21" font-weight="700" fill="#115e59">CLASSICAL</text>
+    <text x="1167" y="315" text-anchor="middle" font-size="24" font-weight="700" fill="#0f766e">Recover r</text>
+    <text x="1167" y="355" text-anchor="middle" font-size="17" fill="#475569">Continued fractions</text>
+
+    <rect x="1340" y="220" width="210" height="190" rx="20" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+    <text x="1445" y="265" text-anchor="middle" font-size="21" font-weight="700" fill="#9a3412">CLASSICAL</text>
+    <text x="1445" y="315" text-anchor="middle" font-size="23" font-weight="700" fill="#c2410c">GCD</text>
+    <text x="1445" y="355" text-anchor="middle" font-size="17" fill="#475569">Candidate factors</text>
+  </g>
+
+  <g fill="none" stroke="url(#q)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M307 315h42m-12-12 12 12-12 12"/>
+    <path d="M692 315h42m-12-12 12 12-12 12"/>
+    <path d="M997 315h42m-12-12 12 12-12 12"/>
+    <path d="M1287 315h42m-12-12 12 12-12 12"/>
+  </g>
+  <rect x="380" y="455" width="620" height="54" rx="27" fill="#dbeafe"/>
+  <text x="690" y="490" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="650" fill="#1e40af">The demanding part: accurate, controlled, coherent quantum operations</text>
+  <text x="800" y="540" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" fill="#64748b">Conceptual overview; exact registers and circuit decompositions depend on the implementation.</text>
+</svg>
