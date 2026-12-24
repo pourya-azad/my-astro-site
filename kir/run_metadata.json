@@ -1,0 +1,55 @@
+{
+  "seed": 42,
+  "data_mode": "auto_download",
+  "battery_ids": [
+    "RW16",
+    "RW19",
+    "RW24",
+    "RW26"
+  ],
+  "paper_sample_counts_reference_only": {
+    "RW16": 200,
+    "RW19": 200,
+    "RW24": 280,
+    "RW26": 200
+  },
+  "segmentation_modes": [
+    "single_step",
+    "grouped_rw_cycle",
+    "subwindow_seq"
+  ],
+  "max_rest_bridge_s": 2.0,
+  "subwindow_len_steps": 5,
+  "subwindow_stride_steps": 5,
+  "rest_zero_current_tolerance_A": 0.001,
+  "max_unobserved_gap_s": 2.0,
+  "soh_interp_axis": "elapsed_time",
+  "allow_relative_time_fallback": false,
+  "allow_step_index_fallback": false,
+  "allow_soh_extrapolation": false,
+  "qnn_ansatz_entanglement": "linear",
+  "qnn_readout_assumption": "mean_z",
+  "apply_pos_enc_to_qnn": false,
+  "use_causal_mask_assumption": true,
+  "run_training": true,
+  "run_baselines": false,
+  "training_segment_modes": [
+    "single_step",
+    "grouped_rw_cycle",
+    "subwindow_seq"
+  ],
+  "qnn_restarts": 100,
+  "qnn_maxiter": 150,
+  "qnn_backend": "torch",
+  "qnn_device": "cuda",
+  "qnn_complex_dtype": "torch.complex64",
+  "transformer_device": "cuda",
+  "cuda_available": true,
+  "cuda_device_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "transformer_epochs_max": 120,
+  "checkpoint_dir": "/kaggle/working/qtransformer_reproduction_outputs/checkpoints",
+  "protocol": "clean"
+}
