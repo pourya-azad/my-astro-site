@@ -1,0 +1,5 @@
+battery,n_reference_discharges,n_recorded_capacity_values,mean_abs_difference_Ah,median_relative_difference_pct,status
+RW16,19,0,,,no recorded capacity field available
+RW19,26,0,,,no recorded capacity field available
+RW24,11,0,,,no recorded capacity field available
+RW26,14,0,,,no recorded capacity field available

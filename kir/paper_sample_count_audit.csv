@@ -1,0 +1,13 @@
+battery,segmentation_mode,paper_reference_n,observed_labeled_windows,absolute_difference,observed_to_reference_ratio
+RW16,single_step,200,19930,19730,99.65
+RW16,grouped_rw_cycle,200,868,668,4.34
+RW16,subwindow_seq,200,3647,3447,18.235
+RW19,single_step,200,15059,14859,75.295
+RW19,grouped_rw_cycle,200,3562,3362,17.81
+RW19,subwindow_seq,200,2066,1866,10.33
+RW24,single_step,280,18817,18537,67.20357142857142
+RW24,grouped_rw_cycle,280,405,125,1.4464285714285714
+RW24,subwindow_seq,280,3562,3282,12.721428571428572
+RW26,single_step,200,7239,7039,36.195
+RW26,grouped_rw_cycle,200,458,258,2.29
+RW26,subwindow_seq,200,1184,984,5.92

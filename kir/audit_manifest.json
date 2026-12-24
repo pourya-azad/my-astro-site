@@ -1,0 +1,32 @@
+{
+  "audit_only": true,
+  "training_executed": false,
+  "baselines_executed": false,
+  "source_pipeline": "Cells 1-5 copied from QTransformer_NASA_Reproduction_Kaggle_GPU_v3_datafix",
+  "batteries": [
+    "RW16",
+    "RW19",
+    "RW24",
+    "RW26"
+  ],
+  "segmentation_modes": [
+    "single_step",
+    "grouped_rw_cycle",
+    "subwindow_seq"
+  ],
+  "savgol_window_points_tested": [
+    5,
+    7,
+    9,
+    11,
+    15,
+    21,
+    31
+  ],
+  "savgol_polyorders_tested": [
+    2,
+    3
+  ],
+  "smoothing_interpretation": "diagnostic only; index-ordered and assumes approximately regular sampling",
+  "output_directory": "/kaggle/working/qtransformer_data_audit_integrated_20261224"
+}
